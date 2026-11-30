@@ -32,7 +32,7 @@ jobs:
                   persist-credentials: false
 
             - name: Review dependency changes
-              uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+              uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
               with:
                   fail-on-severity: moderate
                   comment-summary-in-pr: never
@@ -50,7 +50,7 @@ jobs:
                   persist-credentials: false
 
             - name: Set up PHP
-              uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+              uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
               with:
                   php-version: '8.3'
                   tools: composer:v2
@@ -80,13 +80,13 @@ jobs:
                   persist-credentials: false
 
             - name: Initialize CodeQL
-              uses: github/codeql-action/init@cdf488f595d80d6e07e03d4674febd5ab45fa938 # v4.37.9
+              uses: github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
               with:
                   languages: ${{ matrix.language }}
                   build-mode: none
                   queries: security-extended
 
             - name: Analyze source
-              uses: github/codeql-action/analyze@cdf488f595d80d6e07e03d4674febd5ab45fa938 # v4.37.9
+              uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
               with:
                   category: /language:${{ matrix.language }}
